@@ -1,0 +1,12 @@
+<!-- Single class -->
+<p [ngClass]="{'active': isActive}">Active text</p>
+
+<!-- Multiple classes -->
+<p [ngClass]="{'active': isActive, 'error':hasError}">
+    Multiple classes
+</p>
+
+<!-- Based on condition -->
+<p [ngClass]="score >= 50 ? 'pass' : 'fail'">
+    Score: {{ score }}
+</p>

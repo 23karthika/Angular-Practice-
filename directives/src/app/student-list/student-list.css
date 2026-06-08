@@ -1,0 +1,15 @@
+.pass{
+    color: green;
+}
+
+.fail{
+    color: red;
+}
+
+.absent{
+    background: #e0ffe0;
+}
+
+.present{
+    background: #ffe0e0;
+}

@@ -1,0 +1,44 @@
+<button (click)="toggleLogin()">Toggle Login</button>
+
+<p *ngIf="isLoggedIn">Welcome back! 👋</p>
+<p *ngIf ="!isLoggedIn">Please login first!  🔒</p>
+
+<div *ngIf="isLoggedIn; else notLoggedIn">
+    <h2>
+        Dashboard 🏠
+    </h2>
+</div>
+
+<ng-template #notLoggedIn>
+    <h2>Login Page 🔒</h2>
+</ng-template>
+
+<!-- Basic ngFor -->
+<ul>
+    <li *ngFor="let fruit of fruits">
+        {{ fruits }}
+    </li>
+</ul>
+
+<!-- ngFor with index -->
+<ul>
+    <li *ngFor="let fruit of fruits; let i = index">
+        {{ i+ 1}}, {{ fruit }}
+    </li>
+</ul>
+
+<!-- ngFor with objects -->
+ <ul>
+    <li *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.mark }}</td>
+    </li>
+ </ul>
+
+ <div [ngSwitch]="day">
+    <p *ngSwitchCase="'Monday'">Start of work week 😩</p>
+    <p *ngSwitchCase="'Friday'">Almost weekend! 🎉</p>
+    <p *ngSwitchCase="'Saturday'">Weekend! 🥳</p>
+    <p *ngSwitchCase="'Sunday'">Rest day 😴</p>
+    <p *ngSwitchDefault>Regular day 📅</p>
+ </div>

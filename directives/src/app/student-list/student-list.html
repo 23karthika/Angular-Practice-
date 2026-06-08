@@ -1,0 +1,27 @@
+<h2>Student Results</h2>
+
+<p>🏆 Top Student: <strong>{{ topStudent.name }}</strong>
+    with {{topStudent.mark}} marks!!</p>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Mark</th>
+    <th>Status</th>
+    <th>Attendance</th>
+  </tr>
+  
+  <tr *ngFor="let student of students"
+      [ngClass]="student.present ? 'present' : 'absent'">
+
+    <td>{{ student.name }}</td>
+
+    <td [ngClass]="student.mark >= 50 ? 'pass' : 'fail'">
+      {{ student.mark }}
+    </td>
+
+    <td>{{ student.mark >= 50 ? '✅ Pass' : '❌ Fail' }}</td>
+
+    <td>{{ student.present ? '🟢 Present' : '🔴 Absent' }}</td>
+  </tr>
+</table>

@@ -1,0 +1,10 @@
+<h2>{{ title }}</h2>
+
+<p *ngIf="isLoggedIn">You are logged in.</p>
+
+<input [(ngModel)]="newUser" placeholder="Enter new User">
+<button (click)="addUser()">Add User</button>
+
+<ul>
+    <li *ngFor="let user of users">{{ user }}</li>
+</ul>

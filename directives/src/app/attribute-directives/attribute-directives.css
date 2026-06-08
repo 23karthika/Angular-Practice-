@@ -1,0 +1,16 @@
+.active{
+    color: green;
+    font-weight: bold;
+}
+
+.error{
+    color: red;
+}
+
+.pass{
+    background: lightgreen;
+}
+
+.fail{
+    background: lightcoral;
+}

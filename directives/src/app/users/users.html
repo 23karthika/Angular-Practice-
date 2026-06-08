@@ -1,0 +1,42 @@
+<h2>📡 API Demo</h2>
+
+<!-- Message -->
+@if (message) {
+  <p [ngClass]="messageType === 'success' ? 'success' : 'error'">
+    {{ message }}
+  </p>
+}
+
+<!-- ─── CREATE POST form ─── -->
+<div class="form-box">
+  <h3>➕ Create New Post</h3>
+
+  <input
+    type="text"
+    [(ngModel)]="newPost.title"
+    placeholder="Enter title...">
+
+  <textarea
+    [(ngModel)]="newPost.body"
+    placeholder="Enter body...">
+  </textarea>
+
+  <button (click)="createPost()">Create Post</button>
+</div>
+
+<!-- ─── POSTS LIST ─── -->
+<h3>📋 Posts List</h3>
+
+@if (loading) {
+  <p>⏳ Loading posts...</p>
+}
+
+@for (post of posts; track post.id) {
+  <div class="post-card">
+    <h4>{{ post.id }}. {{ post.title }}</h4>
+    <p>{{ post.body }}</p>
+    <button class="delete-btn" (click)="deletePost(post.id)">
+      🗑️ Delete
+    </button>
+  </div>
+}

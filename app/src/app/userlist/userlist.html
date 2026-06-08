@@ -1,0 +1,81 @@
+<div class="page-header">
+  <div class="subtitle">MYAPP</div>
+  <h2>👥 User Management</h2>
+  <p>Manage, update &amp; delete users</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card purple">
+    <div class="stat-num">{{ users.length }}</div>
+    <div class="stat-lbl">Total Users</div>
+  </div>
+  <div class="stat-card pink">
+    <div class="stat-num">{{ updatedCount }}</div>
+    <div class="stat-lbl">Updated</div>
+  </div>
+  <div class="stat-card teal">
+    <div class="stat-num">{{ addedCount }}</div>
+    <div class="stat-lbl">Added</div>
+  </div>
+</div>
+
+<!-- Add User Form -->
+<div class="add-form" *ngIf="showAddForm">
+  <input
+    class="form-input"
+    type="text"
+    placeholder="Enter name..."
+    [(ngModel)]="newName"
+  />
+  <input
+    class="form-input"
+    type="text"
+    placeholder="Enter email..."
+    [(ngModel)]="newEmail"
+  />
+  <div class="form-actions">
+    <button class="btn-save" (click)="confirmAdd()">✅ Save</button>
+    <button class="btn-cancel" (click)="cancelAdd()">✖ Cancel</button>
+  </div>
+</div>
+
+<div class="section-head">
+  <div class="section-title">User List</div>
+  <button class="add-btn" (click)="openAddForm()">+ Add User</button>
+</div>
+
+<ul class="user-list">
+  <li *ngFor="let user of users; let i = index" class="user-item">
+
+    <!-- Edit mode -->
+    <ng-container *ngIf="editingId === user.id; else viewMode">
+      <div class="edit-row">
+        <input class="form-input" type="text" placeholder="Name" [(ngModel)]="editName" />
+        <input class="form-input" type="text" placeholder="Email" [(ngModel)]="editEmail" />
+        <div class="form-actions">
+          <button class="btn-save" (click)="confirmUpdate(user)">✅ Save</button>
+          <button class="btn-cancel" (click)="cancelEdit()">✖ Cancel</button>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- View mode -->
+    <ng-template #viewMode>
+      <div class="avatar" [ngClass]="'av-' + (i % 5)">
+        {{ getInitials(user.name) }}
+      </div>
+      <div class="user-info">
+        <p class="user-name">{{ user.name }}</p>
+        <p class="user-email">{{ user.email || 'ID #' + user.id }}</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-upd" (click)="startEdit(user)">✏ Update</button>
+        <button class="btn-del" (click)="deleteUser(user.id)">🗑 Delete</button>
+      </div>
+    </ng-template>
+
+  </li>
+  <li *ngIf="users.length === 0" class="empty-state">
+    No users found. Click "Add User" to get started!
+  </li>
+</ul>

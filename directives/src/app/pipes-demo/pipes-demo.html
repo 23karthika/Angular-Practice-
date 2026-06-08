@@ -1,0 +1,61 @@
+<h2>🔧 Pipes Demo</h2>
+
+<!-- ─── String Pipes ─── -->
+<h3>1. String Pipes</h3>
+<p>Original : {{ name }}</p>
+<p>Uppercase : {{ name | uppercase }}</p>
+<p>Lowercase : {{ name | lowercase }}</p>
+<p>Titlecase : {{ name | titlecase }}</p>
+
+<!-- ─── Number Pipe ─── -->
+<h3>2. Number Pipe</h3>
+<p>Original : {{ rating }}</p>
+<p>Default : {{ rating | number }}</p>
+<p>No decimals : {{ rating | number:'1.0-0' }}</p>
+<p>2 decimal places :{{ rating | number:'1.2-2' }}</p>
+
+<!-- ─── Currency Pipe ─── -->
+<h3>3. Currency Pipe</h3>
+<p>Default : {{ amount | currency }}</p>
+<p>INR : {{ amount | currency:'INR' }}</p>
+
+<!-- ─── Percent Pipe ─── -->
+<h3>4. Percent Pipe</h3>
+<p>Default : {{ marks | percent }}</p>
+<p>Decimal : {{ marks | percent:'1.1-2' }}</p>
+
+<!-- ─── Date Pipe ─── -->
+<h3>5. Date Pipe</h3>
+<p>Default   : {{ today | date }}</p>
+<p>Short     : {{ today | date:'short' }}</p>
+<p>Full date : {{ today | date:'fullDate' }}</p>
+<p>Custom    : {{ today | date:'dd/MM/yyyy' }}</p>
+<p>Time only : {{ today | date:'hh:mm a' }}</p>
+
+<!-- ─── Slice Pipe ─── -->
+<h3>6. Slice Pipe</h3>
+<p>Original      : {{ name }}</p>
+<p>First 3 chars : {{ name | slice:0:3 }}</p>
+
+<p>All fruits    : {{ fruits }}</p>
+<p>First 3 only  :</p>
+<ul>
+  @for (fruit of fruits | slice:0:3; track fruit) {
+    <li>{{ fruit }}</li>
+  }
+</ul>
+
+<!-- ─── JSON Pipe ─── -->
+<h3>7. JSON Pipe (for debugging!)</h3>
+<pre>{{ student | json }}</pre>
+
+<!-- ─── Chaining Pipes ─── -->
+<h3>8. Chaining Pipes</h3>
+<p>{{ name | titlecase | uppercase }}</p>
+<p>{{ today | date:'fullDate' | uppercase }}</p>
+
+<!-- ─── Custom Pipe ─── -->
+<h3>9. Custom Pipe — Mark Grade</h3>
+@for (mark of studentMarks; track mark) {
+  <p>{{ mark }} → {{ mark | markGrade }}</p>
+}

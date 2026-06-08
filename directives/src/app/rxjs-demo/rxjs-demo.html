@@ -1,0 +1,198 @@
+<div class="rxjs-container">
+  <h1>⚡ RxJS Operators Demo</h1>
+
+  <!-- ─── Search Demo ─── -->
+  <div class="demo-card">
+    <h3>🔍 Search — debounceTime + switchMap + distinctUntilChanged</h3>
+    <p class="desc">
+      Type a name — waits 500ms after you stop typing, 
+      then searches!
+    </p>
+    <input
+      [formControl]="searchControl"
+      placeholder="Search users (try: Leanne, Ervin...)"
+      class="search-input">
+
+    @if (debounceOutput.length) {
+      <div class="log-box">
+        @for (log of debounceOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+
+    @if (searching) { <p>⏳ Searching...</p> }
+
+    @for (user of searchResult; track user.id) {
+      <div class="result-item">
+        👤 {{ user.name }} — {{ user.email }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── map ─── -->
+  <div class="demo-card">
+    <h3>🗺️ map — multiply each value by 2</h3>
+    <p class="desc">of(1,2,3,4,5) → map(n => n * 2)</p>
+    <button (click)="runMap()" class="btn">Run map()</button>
+    @if (mapOutput.length) {
+      <div class="output-box">
+        Output: {{ mapOutput.join(', ') }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── filter ─── -->
+  <div class="demo-card">
+    <h3>🔽 filter — keep only even numbers</h3>
+    <p class="desc">of(1..10) → filter(n => n % 2 === 0)</p>
+    <button (click)="runFilter()" class="btn">Run filter()</button>
+    @if (filterOutput.length) {
+      <div class="output-box">
+        Output: {{ filterOutput.join(', ') }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── tap ─── -->
+  <div class="demo-card">
+    <h3>👀 tap — peek before and after map</h3>
+    <p class="desc">tap logs without modifying the stream</p>
+    <button (click)="runTap()" class="btn">Run tap()</button>
+    @if (tapOutput.length) {
+      <div class="log-box">
+        @for (log of tapOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── catchError ─── -->
+  <div class="demo-card">
+    <h3>🚨 catchError — handle errors gracefully</h3>
+    <p class="desc">Calls invalid URL → catches error → returns fallback</p>
+    <button (click)="runCatchError()" class="btn">Run catchError()</button>
+    @if (catchErrorOutput.length) {
+      <div class="log-box">
+        @for (log of catchErrorOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── Subject ─── -->
+  <div class="demo-card">
+    <h3>📡 Subject — multicast to multiple subscribers</h3>
+    <p class="desc">Both subscribers receive every emitted value</p>
+    <button (click)="emitSubject()" class="btn">Emit Value</button>
+    @if (subjectOutput.length) {
+      <div class="log-box">
+        @for (log of subjectOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── BehaviorSubject ─── -->
+  <div class="demo-card">
+    <h3>💾 BehaviorSubject — remembers last value</h3>
+    <p class="desc">New subscribers instantly get the last emitted value</p>
+    <button (click)="emitBehavior()" class="btn">Update Value</button>
+    @if (behaviorOutput.length) {
+      <div class="log-box">
+        @for (log of behaviorOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── combineLatest ─── -->
+  <div class="demo-card">
+    <h3>🔀 combineLatest — combine 2 streams</h3>
+    <p class="desc">Combines latest values from multiple Observables</p>
+    <button (click)="runCombineLatest()" class="btn">
+      Run combineLatest()
+    </button>
+    @if (combineLatestOutput.length) {
+      <div class="output-box">
+        Output: {{ combineLatestOutput.join(', ') }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── forkJoin ─── -->
+  <div class="demo-card">
+    <h3>🍴 forkJoin — wait for ALL APIs to complete</h3>
+    <p class="desc">
+      Fetches user AND post simultaneously, 
+      waits for both!
+    </p>
+    <button (click)="runForkJoin()" class="btn">Run forkJoin()</button>
+    @if (forkJoinOutput.length) {
+      <div class="log-box">
+        @for (log of forkJoinOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── interval ─── -->
+  <div class="demo-card">
+    <h3>⏱️ interval — emits every 1 second (first 5)</h3>
+    <p class="desc">Auto starts on page load — take(5) stops after 5</p>
+    @if (intervalOutput.length) {
+      <div class="output-box">
+        Ticks: {{ intervalOutput.join(', ') }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── timer ─── -->
+  <div class="demo-card">
+    <h3>⏰ timer — fires after 2 seconds</h3>
+    <p class="desc">Waits 2 seconds then emits once</p>
+    <button (click)="runTimer()" class="btn">Start Timer</button>
+    @if (timerOutput.length) {
+      <div class="log-box">
+        @for (log of timerOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- ─── distinctUntilChanged ─── -->
+  <div class="demo-card">
+    <h3>🚫 distinctUntilChanged — skip duplicates</h3>
+    <p class="desc">of('A','A','B','B','C','A') → skips consecutive duplicates</p>
+    <button (click)="runDistinct()" class="btn">Run distinct()</button>
+    @if (distinctOutput.length) {
+      <div class="output-box">
+        Output: {{ distinctOutput.join(', ') }}
+      </div>
+    }
+  </div>
+
+  <!-- ─── concatMap ─── -->
+  <div class="demo-card">
+    <h3>🔗 concatMap — run tasks one by one</h3>
+    <p class="desc">
+      Each task waits for previous to complete 
+      (500ms delay each)
+    </p>
+    <button (click)="runConcatMap()" class="btn">Run concatMap()</button>
+    @if (concatMapOutput.length) {
+      <div class="log-box">
+        @for (log of concatMapOutput; track log) {
+          <p>{{ log }}</p>
+        }
+      </div>
+    }
+  </div>
+
+</div>

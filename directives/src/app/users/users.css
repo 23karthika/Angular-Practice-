@@ -1,0 +1,60 @@
+.success {
+  color: green;
+  font-weight: bold;
+  padding: 10px;
+  background: #e0ffe0;
+  border-radius: 5px;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+  padding: 10px;
+  background: #ffe0e0;
+  border-radius: 5px;
+}
+
+.form-box {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-box textarea {
+  height: 80px;
+}
+
+.post-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.post-card h4 {
+  color: #007bff;
+  margin: 0 0 8px 0;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+}

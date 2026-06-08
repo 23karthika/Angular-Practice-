@@ -1,0 +1,9 @@
+<h1>{{ title }}</h1>
+
+<img [src]="imageUrl" alt="Dhoni" width="100">
+
+<p>Counter: {{ counter }}</p>
+<button (click)="increment()">Increase Counter</button>
+
+<input [(ngModel)]="name" placeholder="Enter Your name">
+<p>Hello, {{ name }}!</p>
